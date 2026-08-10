@@ -3,6 +3,8 @@ import FrameSequence from '@/components/FrameSequence';
 import Stats from '@/components/Stats';
 import Feature from '@/components/Feature';
 import VideoBlock from '@/components/VideoBlock';
+import Faq from '@/components/Faq';
+import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
 
 export default function Page() {
@@ -43,10 +45,14 @@ export default function Page() {
       />
 
       <VideoBlock
-        kicker="The Dubai desert"
-        title={<>Feel the sand<br />move under you</>}
-        image="/assets/mx3.jpg"
+        kicker="The crew · Al Hebab"
+        title={<>Come for the ride,<br />stay for the crew</>}
+        image="/assets/feel-sand.jpg"
       />
+
+      <Testimonials />
+
+      <Faq />
 
       <section className="section vh videoblock center celebrate">
         <div className="bg-media">

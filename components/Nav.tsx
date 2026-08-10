@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import styles from './Nav.module.css';
+import { IG_URL } from '@/lib/site';
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
-  const [lang, setLang] = useState('EN');
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 40);
@@ -22,10 +22,9 @@ export default function Nav() {
   const links = [
     { href: '/#experience', label: 'The ride' },
     { href: '/#training', label: 'Training' },
+    { href: '/#faq', label: 'FAQ' },
     { href: '/offers', label: 'Offers' },
   ];
-
-  const cycleLang = () => setLang((l) => (l === 'EN' ? 'AR' : 'EN'));
 
   return (
     <header className={`${styles.nav} ${solid ? styles.solid : ''}`}>
@@ -40,10 +39,7 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
-        <button className={styles.lang} onClick={cycleLang} aria-label="Language">
-          <span>{lang}</span>
-          <i className={styles.globe} aria-hidden />
-        </button>
+        <a className={styles.cta} href={IG_URL} target="_blank" rel="noopener">Book a ride</a>
       </nav>
 
       <button
@@ -63,12 +59,9 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
-        <button className={styles.langMobile} onClick={cycleLang}>
-          Language · {lang}
-        </button>
-        <div className="tricolore" style={{ marginTop: 'auto', height: 4 }}>
-          <i /><i /><i />
-        </div>
+        <a className={styles.sheetCta} href={IG_URL} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+          Book a ride
+        </a>
       </div>
     </header>
   );

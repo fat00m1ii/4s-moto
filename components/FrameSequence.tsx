@@ -7,8 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const FRAMES = [
   '/assets/desert-desktop.jpg', // their rider, Dubai dunes
-  '/assets/mx3.jpg',            // sandy dune, immersive
   '/assets/gear1.jpg',          // geared up, ready
+  '/assets/gear2.jpg',          // helmet on
   '/assets/crew.jpg',           // the crew at sunset
 ];
 
@@ -25,12 +25,15 @@ export default function FrameSequence() {
 
     const ctx = gsap.context(() => {
       const imgs = gsap.utils.toArray<HTMLElement>('[data-frame]');
-      // set initial: only first visible
-      gsap.set(imgs, { autoAlpha: 0, scale: 1.12 });
-      gsap.set(imgs[0], { autoAlpha: 1, scale: 1.06 });
+      // Every frame is stacked; later frames render on top (see CSS z-index).
+      // Only the top-most visible frame animates in; the frames beneath stay
+      // fully opaque, so there is never a see-through blend between two frames.
+      gsap.set(imgs, { autoAlpha: 1, scale: 1.04 });
+      gsap.set(imgs.slice(1), { autoAlpha: 0 });
 
       if (reduce) {
-        gsap.set(imgs, { autoAlpha: 1 });
+        gsap.set(imgs, { autoAlpha: 0, scale: 1 });
+        gsap.set(imgs[imgs.length - 1], { autoAlpha: 1 });
         return;
       }
 
@@ -39,7 +42,7 @@ export default function FrameSequence() {
           trigger: el,
           start: 'top top',
           end: '+=300%',
-          scrub: 1,
+          scrub: 0.6,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
@@ -48,38 +51,39 @@ export default function FrameSequence() {
       });
 
       for (let i = 1; i < imgs.length; i++) {
-        tl.to(imgs[i - 1], { autoAlpha: 0, scale: 1.14, duration: 1, ease: 'none' }, i - 1);
-        tl.fromTo(
-          imgs[i],
-          { autoAlpha: 0, scale: 1.14 },
-          { autoAlpha: 1, scale: 1.02, duration: 1, ease: 'none' },
-          i - 1
-        );
+        // fade the incoming frame in on top of the opaque frame beneath it
+        tl.to(imgs[i], { autoAlpha: 1, duration: 0.8, ease: 'power1.inOut' }, i)
+          // gentle push-in on the frame as it settles (no cross-blend, base is opaque)
+          .fromTo(imgs[i], { scale: 1.08 }, { scale: 1.0, duration: 0.9, ease: 'power2.out' }, i);
       }
 
-      // caption reveal near the end
-      tl.fromTo('[data-seq-cap]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6 }, imgs.length - 1.4);
+      tl.fromTo(
+        '[data-seq-cap]',
+        { autoAlpha: 0, y: 40 },
+        { autoAlpha: 1, y: 0, duration: 0.6 },
+        imgs.length - 0.8
+      );
     }, el);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="section seq" ref={wrap} aria-label="Product reveal">
+    <section className="section seq" ref={wrap} aria-label="The ride">
       <div className="seq-pin" ref={pin}>
         <div className="seq-stack">
           {FRAMES.map((src, i) => (
-            <div className="seq-frame" data-frame key={src}>
+            <div className="seq-frame" data-frame key={src} style={{ zIndex: i }}>
               <Image
                 src={src}
                 alt=""
                 fill
                 sizes="100vw"
-                style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
+                style={{ objectFit: 'cover', objectPosition: 'center 45%' }}
               />
             </div>
           ))}
-          <div className="scrim-full" />
+          <div className="scrim-full" style={{ zIndex: 10 }} />
         </div>
 
         <div className="seq-cap pad" data-seq-cap>

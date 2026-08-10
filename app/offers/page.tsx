@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/Reveal';
 import Footer from '@/components/Footer';
+import { IG_URL as IG, MAPS_URL as MAPS, HAS_WHATSAPP, WHATSAPP_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '4s.moto — Offers & Pricing · Rentals, Training & Membership',
   description:
     'Ride the Dubai desert with 4s.moto. Bike rental AED 320+VAT, motocross training from AED 450, and monthly memberships from AED 1,099. Bike and full safety gear included.',
 };
-
-const IG = 'https://www.instagram.com/4s.moto';
-const MAPS = 'https://maps.app.goo.gl/9ApVX5s4npW2B1qd9';
 
 export default function OffersPage() {
   return (
@@ -103,8 +101,11 @@ export default function OffersPage() {
           <h2 className="display h-md">Find us at <span className="accent">Al Hebab 2, Dubai</span></h2>
           <p className="lead">Message us on Instagram to lock in your slot — we&rsquo;ll send the exact meeting point and everything you need to know.</p>
           <div className="offers-cta-actions">
-            <a className="pill solid" href={MAPS} target="_blank" rel="noopener">Get directions</a>
-            <a className="pill" href={IG} target="_blank" rel="noopener">Message @4s.moto</a>
+            {HAS_WHATSAPP && (
+              <a className="pill solid wa" href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp us</a>
+            )}
+            <a className={`pill ${HAS_WHATSAPP ? '' : 'solid'}`} href={IG} target="_blank" rel="noopener">Message @4s.moto</a>
+            <a className="pill" href={MAPS} target="_blank" rel="noopener">Get directions</a>
           </div>
         </Reveal>
       </section>
