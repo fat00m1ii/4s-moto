@@ -20,16 +20,17 @@ export default function Nav() {
   }, [open]);
 
   const links = [
-    { href: '#specs', label: 'Tech specs' },
-    { href: '#worldfirsts', label: 'World-firsts' },
-    { href: '#collector', label: 'The bike' },
+    { href: '/offers', label: 'Offers' },
+    { href: '/#specs', label: 'Tech specs' },
+    { href: '/#worldfirsts', label: 'World-firsts' },
+    { href: '/#collector', label: 'The bike' },
   ];
 
   const cycleLang = () => setLang((l) => (l === 'EN' ? 'IT' : l === 'IT' ? 'AR' : 'EN'));
 
   return (
     <header className={`${styles.nav} ${solid ? styles.solid : ''}`}>
-      <a href="#top" className={styles.brand} aria-label="4s.moto home">
+      <a href="/" className={styles.brand} aria-label="4s.moto home">
         <img src="/assets/logo.jpg" alt="4s.moto" />
         <span className="display">4s.moto</span>
       </a>

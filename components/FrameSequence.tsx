@@ -6,10 +6,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const FRAMES = [
-  '/assets/gear-standing.jpg',
-  '/assets/hero-rider.jpg',
-  '/assets/gear-helmet.jpg',
-  '/assets/crew-sunset.jpg',
+  '/assets/mx3.jpg', // dune POV
+  '/assets/mx2.jpg', // sand spray carve
+  '/assets/mx4.jpg', // sand bowl
+  '/assets/mx5.jpg', // beach wheelie
 ];
 
 export default function FrameSequence() {
@@ -38,10 +38,12 @@ export default function FrameSequence() {
         scrollTrigger: {
           trigger: el,
           start: 'top top',
-          end: '+=320%',
+          end: '+=300%',
           scrub: 1,
-          pin: pinEl,
+          pin: true,
+          pinSpacing: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
 

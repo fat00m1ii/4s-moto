@@ -27,11 +27,15 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh once fonts/images settle
-    const t = setTimeout(() => ScrollTrigger.refresh(), 400);
+    // Refresh once fonts/images settle so pin spacing is correct (prevents overlap)
+    const timers = [300, 900, 1800].map((d) => setTimeout(() => ScrollTrigger.refresh(), d));
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+    if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
-      clearTimeout(t);
+      timers.forEach(clearTimeout);
+      window.removeEventListener('load', onLoad);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };

@@ -74,6 +74,7 @@ export default function VideoBlock({ id, kicker, title, image, video, align = 'c
           <img className="kenburns vb-img" src={image} alt="" />
         )}
         <div className="scrim-full" />
+        <div className="sandwash" />
       </div>
 
       <div className="videoblock-copy pad wrap">

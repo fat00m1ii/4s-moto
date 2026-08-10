@@ -45,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <div className="sandglow" aria-hidden />
         <div className="grain" aria-hidden />
         <Nav />
         <SmoothScroll>{children}</SmoothScroll>

@@ -67,6 +67,7 @@ export default function Feature({
           <Image src={image} alt="" fill sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover' }} />
         </div>
         <div className={red ? 'scrim-full feature-tint' : 'scrim-full'} />
+        <div className="sandwash" />
       </div>
 
       <div className="feature-copy pad">
