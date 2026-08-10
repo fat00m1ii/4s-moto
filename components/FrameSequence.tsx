@@ -6,10 +6,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const FRAMES = [
-  '/assets/mx3.jpg', // dune POV
-  '/assets/mx2.jpg', // sand spray carve
-  '/assets/mx4.jpg', // sand bowl
-  '/assets/mx5.jpg', // beach wheelie
+  '/assets/desert-desktop.jpg', // their rider, Dubai dunes
+  '/assets/mx3.jpg',            // sandy dune, immersive
+  '/assets/gear1.jpg',          // geared up, ready
+  '/assets/crew.jpg',           // the crew at sunset
 ];
 
 export default function FrameSequence() {
@@ -83,12 +83,8 @@ export default function FrameSequence() {
         </div>
 
         <div className="seq-cap pad" data-seq-cap>
-          <p className="kicker">Dive into the details</p>
-          <h2 className="display h-lg">Engineered without compromise</h2>
-        </div>
-
-        <div className="tricolore" style={{ position: 'absolute', bottom: 0, left: 0, height: 5 }}>
-          <i /><i /><i />
+          <p className="kicker">Open sand · every skill level</p>
+          <h2 className="display h-lg">From first throttle<br />to full send</h2>
         </div>
       </div>
     </section>

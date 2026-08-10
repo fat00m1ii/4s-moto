@@ -104,7 +104,7 @@ a { color: inherit; text-decoration: none; }
 .h-md { font-size: clamp(1.7rem, 4vw, 3.4rem); }
 
 .lead {
-  color: var(--muted);
+  color: #cec7b9;                 /* legible warm light on dark */
   font-weight: 300;
   font-size: clamp(1rem, 1.5vw, 1.32rem);
   max-width: 60ch;

@@ -20,14 +20,14 @@ const body = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: '4s.moto — The most extreme road-legal motorcycle ever made',
+  title: '4s.moto — Motocross rentals, training & memberships · Dubai',
   description:
-    'A landmark moment. Unrestrained technology, three world-firsts never before seen on a production motorbike. 247 hp. 167 kg. 1.48 hp/kg.',
+    'Ride the Dubai desert with 4s.moto. Motocross bike rentals, professional coaching and monthly memberships at Al Hebab, Dubai. Bike and full safety gear included.',
   metadataBase: new URL('https://4s-moto.vercel.app'),
   openGraph: {
-    title: '4s.moto — The most extreme road-legal motorcycle ever made',
-    description: 'Unrestrained technology. Three world-firsts. 247 hp · 167 kg · 1.48 hp/kg.',
-    images: ['/assets/hero-desktop.jpg'],
+    title: '4s.moto — Ride the Dubai desert',
+    description: 'Motocross rentals, training & memberships at Al Hebab, Dubai. Bike and full gear included.',
+    images: ['/assets/desert-desktop.jpg'],
     type: 'website',
   },
   icons: { icon: '/assets/logo.jpg' },

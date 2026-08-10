@@ -18,7 +18,7 @@ export default function OffersPage() {
       <header className="offers-hero pad">
         <div className="bg-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="kenburns" src="/assets/mx2.jpg" alt="" />
+          <img className="kenburns" src="/assets/desert-desktop.jpg" alt="" />
           <div className="scrim-b" />
           <div className="sandwash" />
         </div>
@@ -31,9 +31,6 @@ export default function OffersPage() {
               you just bring yourself. Book any of these straight through our Instagram.
             </p>
           </Reveal>
-        </div>
-        <div className="tricolore" style={{ position: 'absolute', bottom: 0, left: 0, height: 5 }}>
-          <i /><i /><i />
         </div>
       </header>
 

@@ -6,29 +6,31 @@ export default function Footer() {
       <div className="wrap">
         <Reveal className="footer-top">
           <div className="footer-brand">
-            <img src="/assets/logo.jpg" alt="4s.moto" />
-            <span className="display">4s.moto</span>
+            <div className="footer-wordmark">
+              <span className="footer-mark" aria-hidden><i /><i /><i /></span>
+              <span className="display">4s.moto</span>
+            </div>
+            <p className="footer-tag">
+              Motocross rentals, training &amp; monthly memberships in the Dubai desert. Al Hebab 2, Dubai.
+            </p>
           </div>
-          <p className="footer-tag">
-            The most authentic and exclusive 4s.moto experience. Al Hebab, Dubai.
-          </p>
+          <nav className="footer-links">
+            <a href="/#experience">The ride</a>
+            <a href="/#training">Training</a>
+            <a href="/offers">Offers</a>
+            <a href="https://www.instagram.com/4s.moto" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://maps.app.goo.gl/9ApVX5s4npW2B1qd9" target="_blank" rel="noopener">Location</a>
+          </nav>
         </Reveal>
 
-        <p className="footer-disc">
-          Homologation, specifications and availability may vary by market and are subject to change.
-          Figures shown reflect racing configuration; road-legal configuration differs. This vehicle
-          is intended for use in accordance with local regulations. Always ride within your limits
-          and wear appropriate protective equipment.
+        <p className="footer-note-small">
+          Ride within your limits and always wear the safety gear provided. Sessions run subject to
+          weather and availability.
         </p>
 
         <div className="footer-bar">
-          <div className="tricolore footer-tri"><i /><i /><i /></div>
-          <nav className="footer-links">
-            <a href="#">Cookie policy</a>
-            <a href="#">Privacy policy</a>
-            <a href="https://www.instagram.com/4s.moto" target="_blank" rel="noopener">Instagram</a>
-          </nav>
-          <span className="footer-copy">© 2026 4s.moto · Crafted with love by 4s.moto</span>
+          <span className="footer-copy">© 2026 4s.moto · Al Hebab, Dubai</span>
+          <a href="https://www.instagram.com/4s.moto" target="_blank" rel="noopener">@4s.moto</a>
         </div>
       </div>
     </footer>

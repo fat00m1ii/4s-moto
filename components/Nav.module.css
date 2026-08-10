@@ -23,18 +23,30 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
-.brand img {
-  height: 30px;
-  width: auto;
+.brand span.display {
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+/* crisp vector brand mark (checkered-flag tricolore chip) */
+.mark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 22px;
+  height: 22px;
+  padding: 4px 3px;
+  border: 1.5px solid var(--ink);
   border-radius: 5px;
 }
-.brand span {
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  font-weight: 600;
-}
+.mark i { height: 2px; width: 100%; display: block; border-radius: 1px; }
+.mark i:nth-child(1) { background: var(--red); }
+.mark i:nth-child(2) { background: #0f9d58; }
+.mark i:nth-child(3) { background: var(--ink); }
 
 .links {
   display: flex;
