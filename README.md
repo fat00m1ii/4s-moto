@@ -1,8 +1,17 @@
-# 4S MOTO
+# 4s.moto — product launch site
 
-Official website for **4S Moto** — motocross bike rentals, professional training and monthly memberships in the Dubai desert (Al Hebab 2, Dubai).
+Immersive, cinematic single-page launch experience for **4s.moto**.
 
-- Rentals · Training · Membership
-- Book via Instagram: [@4s.moto](https://www.instagram.com/4s.moto)
+- **Stack:** Next.js (App Router) + TypeScript, GSAP ScrollTrigger, Lenis smooth scroll
+- **Features:** pinned scroll-scrubbed image sequence, animated counters, scroll-triggered fade-up + parallax, cinematic full-bleed sections, video-ready blocks
+- **Live:** https://4s-moto.vercel.app
 
-Static site (HTML / CSS / vanilla JS). Deployed on Vercel.
+## Develop
+```bash
+npm install
+npm run dev
+```
+
+## Notes
+Background "video" blocks currently use cinematic Ken Burns image treatments and accept an
+optional `video` MP4 prop (drop real loops into `public/assets` and pass `video="/assets/…​.mp4"`).
